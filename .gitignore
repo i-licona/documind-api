@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv
+venv/
+env/
+ENV/
+
+# Byte-compiled / optimized / DLL files
+*.so
+*.egg
+*.egg-info/
+build/
+dist/
+.eggs/
+
+# Tools
+.pytest_cache/
+.mypy_cache/
+.coverage
+
+# IDEs
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local storage and uploads
+tmp/uploads/
+storage/
+
+# Secrets
+secrets.json
+
+# Database
+*.db
+
+# Logs
+*.log
+
+# Generated OpenAPI - keep if you want, otherwise ignore
+# openapi.yaml

@@ -1,0 +1,1319 @@
+openapi: 3.0.3
+info:
+  title: DocuMind API
+  version: "1.0.0"
+  description: API specification generated from project routers and DTOs
+servers:
+  - url: http://localhost:8000
+paths:
+  /auth/login:
+    post:
+      tags: [Auth]
+      summary: Login and obtain access token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Token response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenResponse'
+        '401':
+          description: Invalid credentials
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+
+  /users/create:
+    post:
+      tags: [Users]
+      summary: Create a new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateUserDto'
+      responses:
+        '201':
+          description: Created user
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+
+  /users/all:
+    get:
+      tags: [Users]
+      summary: Get all users
+      responses:
+        '200':
+          description: List of users
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/User'
+
+  /users/{user_id}:
+    get:
+      tags: [Users]
+      summary: Get user by id
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: User
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+    put:
+      tags: [Users]
+      summary: Update user
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateUserDto'
+      responses:
+        '200':
+          description: Updated user
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+    delete:
+      tags: [Users]
+      summary: Delete user
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Deletion result (boolean)
+          content:
+            application/json:
+              schema:
+                type: boolean
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+
+  /document-types/create:
+    post:
+      tags: [Document Types]
+      summary: Create a document type
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateDocumentTypeDto'
+      responses:
+        '201':
+          description: Created document type
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocumentType'
+
+  /document-types/all:
+    get:
+      tags: [Document Types]
+      summary: Get all document types
+      responses:
+        '200':
+          description: List of document types
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DocumentType'
+
+  /document-types/{document_type_id}:
+    get:
+      tags: [Document Types]
+      summary: Get document type by id
+      parameters:
+        - name: document_type_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Document type
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocumentType'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+    put:
+      tags: [Document Types]
+      summary: Update document type
+      parameters:
+        - name: document_type_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateDocumentTypeDto'
+      responses:
+        '200':
+          description: Updated document type
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocumentType'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+    delete:
+      tags: [Document Types]
+      summary: Delete document type
+      parameters:
+        - name: document_type_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Deletion result (boolean)
+          content:
+            application/json:
+              schema:
+                type: boolean
+
+  /customers/create:
+    post:
+      tags: [Customers]
+      summary: Create a customer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateCustomerDto'
+      responses:
+        '201':
+          description: Created customer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Customer'
+
+  /customers/all:
+    get:
+      tags: [Customers]
+      summary: Get all customers
+      responses:
+        '200':
+          description: List of customers
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Customer'
+
+  /customers/{customer_id}:
+    get:
+      tags: [Customers]
+      summary: Get customer by id
+      parameters:
+        - name: customer_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Customer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Customer'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+    put:
+      tags: [Customers]
+      summary: Update customer
+      parameters:
+        - name: customer_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateCustomerDto'
+      responses:
+        '200':
+          description: Updated customer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Customer'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+    delete:
+      tags: [Customers]
+      summary: Delete customer
+      parameters:
+        - name: customer_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Deletion result (boolean)
+          content:
+            application/json:
+              schema:
+                type: boolean
+
+  /customers/{customer_id}/documents:
+    get:
+      tags: [Customers]
+      summary: Get documents for customer
+      parameters:
+        - name: customer_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: List of documents
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Document'
+
+  /ine-data/create:
+    post:
+      tags: [INE Data]
+      summary: Create INE data
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateIneDataDto'
+      responses:
+        '201':
+          description: Created INE data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IneData'
+
+  /ine-data/all:
+    get:
+      tags: [INE Data]
+      summary: Get all INE data
+      responses:
+        '200':
+          description: List of INE records
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/IneData'
+
+  /ine-data/{ine_data_id}:
+    get:
+      tags: [INE Data]
+      parameters:
+        - name: ine_data_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: INE data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IneData'
+    put:
+      tags: [INE Data]
+      parameters:
+        - name: ine_data_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateIneDataDto'
+      responses:
+        '200':
+          description: Updated INE data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IneData'
+    delete:
+      tags: [INE Data]
+      parameters:
+        - name: ine_data_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Deletion result (boolean)
+          content:
+            application/json:
+              schema:
+                type: boolean
+
+  /curp-data/create:
+    post:
+      tags: [CURP Data]
+      summary: Create CURP data
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateCurpDataDto'
+      responses:
+        '201':
+          description: Created CURP data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CurpData'
+
+  /curp-data/all:
+    get:
+      tags: [CURP Data]
+      summary: Get all CURP data
+      responses:
+        '200':
+          description: List of CURP records
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CurpData'
+
+  /curp-data/{curp_data_id}:
+    get:
+      tags: [CURP Data]
+      parameters:
+        - name: curp_data_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: CURP data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CurpData'
+    put:
+      tags: [CURP Data]
+      parameters:
+        - name: curp_data_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateCurpDataDto'
+      responses:
+        '200':
+          description: Updated CURP data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CurpData'
+    delete:
+      tags: [CURP Data]
+      parameters:
+        - name: curp_data_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Deletion result (boolean)
+          content:
+            application/json:
+              schema:
+                type: boolean
+
+  /acta-nacimiento-data/create:
+    post:
+      tags: [Acta Nacimiento Data]
+      summary: Create acta nacimiento data
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateActaNacimientoDataDto'
+      responses:
+        '201':
+          description: Created acta data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ActaNacimientoData'
+
+  /acta-nacimiento-data/all:
+    get:
+      tags: [Acta Nacimiento Data]
+      summary: Get all acta records
+      responses:
+        '200':
+          description: List of acta records
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ActaNacimientoData'
+
+  /acta-nacimiento-data/{acta_nacimiento_data_id}:
+    get:
+      tags: [Acta Nacimiento Data]
+      parameters:
+        - name: acta_nacimiento_data_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Acta data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ActaNacimientoData'
+    put:
+      tags: [Acta Nacimiento Data]
+      parameters:
+        - name: acta_nacimiento_data_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateActaNacimientoDataDto'
+      responses:
+        '200':
+          description: Updated acta data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ActaNacimientoData'
+    delete:
+      tags: [Acta Nacimiento Data]
+      parameters:
+        - name: acta_nacimiento_data_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Deletion result (boolean)
+          content:
+            application/json:
+              schema:
+                type: boolean
+
+  /csf-data/create:
+    post:
+      tags: [CSF Data]
+      summary: Create CSF data
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateCsfDataDto'
+      responses:
+        '201':
+          description: Created CSF data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CsfData'
+
+  /csf-data/all:
+    get:
+      tags: [CSF Data]
+      summary: Get all CSF records
+      responses:
+        '200':
+          description: List of CSF records
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CsfData'
+
+  /csf-data/{csf_data_id}:
+    get:
+      tags: [CSF Data]
+      parameters:
+        - name: csf_data_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: CSF data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CsfData'
+    put:
+      tags: [CSF Data]
+      parameters:
+        - name: csf_data_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateCsfDataDto'
+      responses:
+        '200':
+          description: Updated CSF data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CsfData'
+    delete:
+      tags: [CSF Data]
+      parameters:
+        - name: csf_data_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Deletion result (boolean)
+          content:
+            application/json:
+              schema:
+                type: boolean
+
+  /docs/upload/init:
+    post:
+      tags: [Documents]
+      summary: Initialize a chunked upload
+      responses:
+        '200':
+          description: Upload initialized
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  upload_id:
+                    type: string
+                    format: uuid
+
+  /docs/upload/chunk:
+    post:
+      tags: [Documents]
+      summary: Upload a chunk (form-data)
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                upload_id:
+                  type: string
+                chunk_number:
+                  type: integer
+                chunk:
+                  type: string
+                  format: binary
+      responses:
+        '200':
+          description: Chunk accepted
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  upload_id:
+                    type: string
+
+  /docs/upload/complete:
+    post:
+      tags: [Documents]
+      summary: Complete upload and create document
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                upload_id:
+                  type: string
+                customer_id:
+                  type: string
+                  format: uuid
+                filename:
+                  type: string
+                document_code:
+                  type: string
+      responses:
+        '200':
+          description: Created document
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Document'
+        '404':
+          description: Upload id not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+
+  /docs/list:
+    get:
+      tags: [Documents]
+      summary: List all documents
+      responses:
+        '200':
+          description: Documents list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Document'
+
+components:
+  schemas:
+    LoginRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+      required: [email, password]
+
+    TokenResponse:
+      type: object
+      properties:
+        access_token:
+          type: string
+
+    CreateUserDto:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+        full_name:
+          type: string
+      required: [email, password, full_name]
+
+    UpdateUserDto:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+        full_name:
+          type: string
+
+    User:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        email:
+          type: string
+          format: email
+        full_name:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+
+    CreateDocumentTypeDto:
+      type: object
+      properties:
+        code:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+    UpdateDocumentTypeDto:
+      type: object
+      properties:
+        code:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+
+    DocumentType:
+      type: object
+      properties:
+        id:
+          type: integer
+        code:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+
+    CreateCustomerDto:
+      type: object
+      properties:
+        created_by:
+          type: string
+          format: uuid
+        full_name:
+          type: string
+        email:
+          type: string
+          format: email
+        phone:
+          type: string
+        status:
+          type: string
+      required: [created_by, full_name]
+
+    UpdateCustomerDto:
+      type: object
+      properties:
+        full_name:
+          type: string
+        email:
+          type: string
+          format: email
+        phone:
+          type: string
+        status:
+          type: string
+
+    Customer:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        created_by:
+          type: string
+          format: uuid
+        full_name:
+          type: string
+        email:
+          type: string
+          format: email
+        phone:
+          type: string
+        status:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+
+    CreateIneDataDto:
+      type: object
+      properties:
+        document_id:
+          type: string
+          format: uuid
+        nombre:
+          type: string
+        apellido_paterno:
+          type: string
+        apellido_materno:
+          type: string
+        curp:
+          type: string
+        sexo:
+          type: string
+        fecha_nacimiento:
+          type: string
+          format: date
+        clave_elector:
+          type: string
+        vigencia:
+          type: string
+        domicilio:
+          type: string
+        codigo_postal:
+          type: string
+        entidad:
+          type: string
+        municipio:
+          type: string
+
+    UpdateIneDataDto:
+      type: object
+      properties:
+        nombre:
+          type: string
+        apellido_paterno:
+          type: string
+        apellido_materno:
+          type: string
+        curp:
+          type: string
+        sexo:
+          type: string
+        fecha_nacimiento:
+          type: string
+          format: date
+        clave_elector:
+          type: string
+        vigencia:
+          type: string
+        domicilio:
+          type: string
+        codigo_postal:
+          type: string
+        entidad:
+          type: string
+        municipio:
+          type: string
+
+    IneData:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        document_id:
+          type: string
+          format: uuid
+        nombre:
+          type: string
+        apellido_paterno:
+          type: string
+        apellido_materno:
+          type: string
+        curp:
+          type: string
+        sexo:
+          type: string
+        fecha_nacimiento:
+          type: string
+          format: date
+        clave_elector:
+          type: string
+        vigencia:
+          type: string
+        domicilio:
+          type: string
+        codigo_postal:
+          type: string
+        entidad:
+          type: string
+        municipio:
+          type: string
+
+    CreateCurpDataDto:
+      type: object
+      properties:
+        document_id:
+          type: string
+          format: uuid
+        curp:
+          type: string
+        nombres:
+          type: string
+        apellido_paterno:
+          type: string
+        apellido_materno:
+          type: string
+        sexo:
+          type: string
+        fecha_nacimiento:
+          type: string
+          format: date
+        entidad_nacimiento:
+          type: string
+        nacionalidad:
+          type: string
+
+    UpdateCurpDataDto:
+      type: object
+      properties:
+        curp:
+          type: string
+        nombres:
+          type: string
+        apellido_paterno:
+          type: string
+        apellido_materno:
+          type: string
+        sexo:
+          type: string
+        fecha_nacimiento:
+          type: string
+          format: date
+        entidad_nacimiento:
+          type: string
+        nacionalidad:
+          type: string
+
+    CurpData:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        document_id:
+          type: string
+          format: uuid
+        curp:
+          type: string
+        nombres:
+          type: string
+        apellido_paterno:
+          type: string
+        apellido_materno:
+          type: string
+        sexo:
+          type: string
+        fecha_nacimiento:
+          type: string
+          format: date
+        entidad_nacimiento:
+          type: string
+        nacionalidad:
+          type: string
+
+    CreateActaNacimientoDataDto:
+      type: object
+      properties:
+        document_id:
+          type: string
+          format: uuid
+        nombre_completo:
+          type: string
+        fecha_nacimiento:
+          type: string
+          format: date
+        lugar_nacimiento:
+          type: string
+        sexo:
+          type: string
+        nombre_padre:
+          type: string
+        nombre_madre:
+          type: string
+        numero_acta:
+          type: string
+        libro:
+          type: string
+        oficialia:
+          type: string
+        municipio_registro:
+          type: string
+        entidad_registro:
+          type: string
+        fecha_registro:
+          type: string
+          format: date
+
+    UpdateActaNacimientoDataDto:
+      type: object
+      properties:
+        nombre_completo:
+          type: string
+        fecha_nacimiento:
+          type: string
+          format: date
+        lugar_nacimiento:
+          type: string
+        sexo:
+          type: string
+        nombre_padre:
+          type: string
+        nombre_madre:
+          type: string
+        numero_acta:
+          type: string
+        libro:
+          type: string
+        oficialia:
+          type: string
+        municipio_registro:
+          type: string
+        entidad_registro:
+          type: string
+        fecha_registro:
+          type: string
+          format: date
+
+    ActaNacimientoData:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        document_id:
+          type: string
+          format: uuid
+        nombre_completo:
+          type: string
+        fecha_nacimiento:
+          type: string
+          format: date
+        lugar_nacimiento:
+          type: string
+        sexo:
+          type: string
+        nombre_padre:
+          type: string
+        nombre_madre:
+          type: string
+        numero_acta:
+          type: string
+        libro:
+          type: string
+        oficialia:
+          type: string
+        municipio_registro:
+          type: string
+        entidad_registro:
+          type: string
+        fecha_registro:
+          type: string
+          format: date
+
+    CreateCsfDataDto:
+      type: object
+      properties:
+        document_id:
+          type: string
+          format: uuid
+        rfc:
+          type: string
+        curp:
+          type: string
+        nombre_o_razon_social:
+          type: string
+        regimen_fiscal:
+          type: string
+        codigo_postal:
+          type: string
+        fecha_inicio_operaciones:
+          type: string
+          format: date
+        estatus_padron:
+          type: string
+
+    UpdateCsfDataDto:
+      type: object
+      properties:
+        rfc:
+          type: string
+        curp:
+          type: string
+        nombre_o_razon_social:
+          type: string
+        regimen_fiscal:
+          type: string
+        codigo_postal:
+          type: string
+        fecha_inicio_operaciones:
+          type: string
+          format: date
+        estatus_padron:
+          type: string
+
+    CsfData:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        document_id:
+          type: string
+          format: uuid
+        rfc:
+          type: string
+        curp:
+          type: string
+        nombre_o_razon_social:
+          type: string
+        regimen_fiscal:
+          type: string
+        codigo_postal:
+          type: string
+        fecha_inicio_operaciones:
+          type: string
+          format: date
+        estatus_padron:
+          type: string
+
+    Document:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        user_id:
+          type: string
+          format: uuid
+        customer_id:
+          type: string
+          format: uuid
+        document_type_id:
+          type: integer
+        filename:
+          type: string
+        bucket:
+          type: string
+        object_key:
+          type: string
+        status:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+
+    ProblemDetails:
+      type: object
+      properties:
+        type:
+          type: string
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
